@@ -1,6 +1,13 @@
 package org.entities;
+
 import java.util.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.databind.PropertyNamingStrategy;
+import com.fasterxml.jackson.databind.annotation.JsonNaming;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+@JsonNaming(PropertyNamingStrategy.SnakeCaseStrategy.class)
 public class User {
     private String name;
     private String pass;
@@ -41,7 +48,7 @@ public class User {
     }
 
     public void printTicketsBooked() {
-        for(int i=0;i<ticketsBooked.size();i++) {
+        for (int i = 0; i < ticketsBooked.size(); i++) {
             System.out.println(ticketsBooked.get(i).getTicketInfo());
         }
     }
@@ -62,4 +69,3 @@ public class User {
         this.userId = userId;
     }
 }
-
